@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pasar Agent — Harga Contoh Bahan Pokok</title>
+<meta name="description" content="Daftar harga contoh bahan pokok Indonesia dan perkiraan biaya daftar belanja. Situs pendamping Dapur Agent.">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="script.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <h1>Pasar Agent</h1>
+  <p class="tagline">Harga contoh bahan pokok — situs pendamping Dapur Agent.</p>
+</header>
+
+<main>
+  <section id="harga" aria-labelledby="harga-heading">
+    <h2 id="harga-heading">Daftar harga contoh</h2>
+    <p><strong>Perhatian:</strong> harga di bawah ini adalah <strong>harga contoh untuk demo</strong>, per 8 Desember 2026 — bukan harga pasar real-time. Perkiraan biaya yang dihitung dari daftar ini selalu diberi label perkiraan.</p>
+    <div id="price-table" aria-live="polite"></div>
+  </section>
+
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Tanya Pasar Agent</h2>
+    <p>Asisten ini memberi tahu harga contoh bahan dan memperkirakan biaya daftar belanja Anda.</p>
+    <p class="assistant-note">Pesan Anda dan data halaman ini dikirim ke penyedia LLM yang Anda pilih di pengaturan di bawah. Anda mengonfirmasi dulu apa pun yang tidak bisa dibatalkan.</p>
+    <p id="assistant-status" role="status">Menghubungkan asisten… Jika pesan ini tidak berubah, asisten gagal dimuat. Anda tetap bisa memakai halaman ini.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Pasar Agent adalah situs pendamping <a href="https://ekohsndoko-star.github.io/dapur-agent/">Dapur Agent</a>: asisten Dapur Agent bisa menanyakan harga bahan ke sini setelah pengunjung menyetujui.</p>
+  <p>Pasar Agent adalah situs web agentik: jaringan agennya dipublikasikan di <a href="agent-manifest.json">agent-manifest.json</a>.</p>
+</footer>
+</body>
+</html>

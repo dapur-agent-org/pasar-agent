@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "pasar_agent",
+      "front_man": "pasar_assistant",
+      "aliases": [
+        "pasar_agent",
+        "pasar_assistant"
+      ],
+      "url": "pasar_agent"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "brand": "Pasar Agent",
+  "networks": [
+    {
+      "name": "pasar_agent",
+      "front_man": "pasar_assistant",
+      "hocon": "./pasar_agent.network.json",
+      "description": "Ask about sample prices of Indonesian market ingredients and estimate what a shopping list costs.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "What is the sample price of daging sapi per kilogram?",
+        "How much would 2 kg of beras, 500 g of daging ayam and 1 L of santan cost?",
+        "Which ingredients cost less than Rp20.000 per kilogram?",
+        "Can you deliver these ingredients to my home?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. Other sites may call this site after the visitor agrees."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "pasar_agent",
+    "front_man": "pasar_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#166534"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "pasar_agent",
+        "front_man": "pasar_assistant",
+        "aliases": [
+          "pasar_agent",
+          "pasar_assistant"
+        ],
+        "url": "pasar_agent"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_market_state",
+      "get_price"
+    ]
+  }
+}
