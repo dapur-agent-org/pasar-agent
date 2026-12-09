@@ -46,7 +46,7 @@ node ../agentic-web-repo/skills/agentify-website/scripts/serve_site.mjs ../dapur
 ## Jaringan agen
 
 - Network URL: folder yang memuat `agent-manifest.json`, lalu `pasar_agent`
-  (`https://ekohsndoko-star.github.io/pasar-agent/pasar_agent`).
+  (`https://dapur-agent-org.github.io/pasar-agent/pasar_agent`).
 - Agen: `pasar_assistant` (tunggal). Tidak memanggil situs partner.
 - Situs lain yang memanggil network ini tidak mendapat `website_*` tools;
   asisten mereka mengarahkan pengunjung ke halaman situs ini. Mereka mendapat

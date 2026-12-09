@@ -14,6 +14,9 @@ body {
 }
 .site-header h1 { margin: 0 0 8px; font-size: 2.2rem; }
 .site-header .tagline { margin: 0; opacity: 0.92; }
+.site-header .tagline-en { margin: 6px 0 0; opacity: 0.78; font-size: 0.95rem; font-style: italic; }
+.h2-en { color: #a8a29e; font-size: 0.72em; font-weight: 600; }
+code { background: #dcfce7; border-radius: 4px; padding: 1px 5px; font-size: 0.94em; overflow-wrap: anywhere; }
 main { max-width: 960px; margin: 0 auto; padding: 8px 20px 32px; }
 section { margin-top: 40px; }
 h2 { color: #14532d; border-bottom: 2px solid #86efac; padding-bottom: 6px; }

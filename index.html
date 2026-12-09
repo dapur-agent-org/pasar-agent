@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pasar Agent — Harga Contoh Bahan Pokok</title>
 <meta name="description" content="Daftar harga contoh bahan pokok Indonesia dan perkiraan biaya daftar belanja. Situs pendamping Dapur Agent.">
+<meta name="theme-color" content="#166534">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pasar Agent">
+<meta property="og:title" content="Pasar Agent — sample ingredient prices, asked with consent">
+<meta property="og:description" content="The neighbouring agentic site to Dapur Agent: 60 clearly labelled sample prices for Indonesian market ingredients. Dapur Agent's assistant asks this site for prices only after the visitor approves a consent card. Core features need no AI key.">
+<meta property="og:url" content="https://dapur-agent-org.github.io/pasar-agent/">
+<meta property="og:image" content="https://dapur-agent-org.github.io/pasar-agent/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="styles.css">
 <script type="module" src="script.js"></script>
 <script type="module" src="site.js"></script>
@@ -13,17 +22,25 @@
 <header class="site-header">
   <h1>Pasar Agent</h1>
   <p class="tagline">Harga contoh bahan pokok — situs pendamping Dapur Agent.</p>
+  <p class="tagline-en" lang="en">Sample prices for Indonesian market ingredients — the neighbouring site to Dapur Agent.</p>
 </header>
 
 <main>
   <section id="harga" aria-labelledby="harga-heading">
-    <h2 id="harga-heading">Daftar harga contoh</h2>
+    <h2 id="harga-heading">Daftar harga contoh <span class="h2-en" lang="en">· Sample price list</span></h2>
     <p><strong>Perhatian:</strong> harga di bawah ini adalah <strong>harga contoh untuk demo</strong>, per 8 Desember 2026 — bukan harga pasar real-time. Perkiraan biaya yang dihitung dari daftar ini selalu diberi label perkiraan.</p>
     <div id="price-table" aria-live="polite"></div>
   </section>
 
+  <section id="panggil" aria-labelledby="panggil-heading">
+    <h2 id="panggil-heading">Panggil Pasar Agent dari situsmu <span class="h2-en" lang="en">· Call us from your own site</span></h2>
+    <p>Pasar Agent adalah situs web agentik di origin-nya sendiri. <a href="https://ekohsndoko-star.github.io/dapur-agent/">Dapur Agent</a> menanyakan harga bahan ke sini — pengunjung Dapur Agent melihat kartu izin dulu sebelum pertanyaannya dikirim, dan kunci AI pengunjung tidak pernah ikut menyeberang.</p>
+    <p>URL network: <code>https://dapur-agent-org.github.io/pasar-agent/pasar_agent</code> — tambahkan ke daftar <code>tools</code> agenmu. Yang kami bagikan ke situs pemanggil (read-only, lewat action bridge): <code>get_price</code>, hanya dari daftar harga contoh publik di halaman ini. Manifest lengkap: <a href="agent-manifest.json">agent-manifest.json</a>.</p>
+    <p lang="en"><strong>English summary:</strong> Pasar Agent holds 60 clearly labelled sample prices (dated 8 December 2026, not live market prices) for Indonesian market ingredients. Its one agent, <code>pasar_assistant</code>, runs in the visitor's browser; the price list itself is deterministic and needs no AI key. Dapur Agent, on a different origin, asks this site for prices only after the visitor approves a consent card.</p>
+  </section>
+
   <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
-    <h2 id="assistant-heading">Tanya Pasar Agent</h2>
+    <h2 id="assistant-heading">Tanya Pasar Agent <span class="h2-en" lang="en">· Ask the assistant</span></h2>
     <p>Asisten ini memberi tahu harga contoh bahan dan memperkirakan biaya daftar belanja Anda.</p>
     <p class="assistant-note">Pesan Anda dan data halaman ini dikirim ke penyedia LLM yang Anda pilih di pengaturan di bawah. Anda mengonfirmasi dulu apa pun yang tidak bisa dibatalkan.</p>
     <p id="assistant-status" role="status">Menghubungkan asisten… Jika pesan ini tidak berubah, asisten gagal dimuat. Anda tetap bisa memakai halaman ini.</p>
